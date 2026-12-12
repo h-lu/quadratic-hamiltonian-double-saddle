@@ -1,11 +1,10 @@
 # Two limit cycles in quadratic perturbations of cubic Hamiltonians
 
-Research manuscript by Haibo Lu.
+Research manuscript by Haibo Lu (Shanghai Institute of Technology), dated December 13, 2026.
 
-- [Read the 28-page manuscript](output/pdf/two-cycles.pdf)
+- [Read the manuscript](output/pdf/two-cycles.pdf)
 - [LaTeX source](two-cycles.tex)
-- [Download the original reproduction bundle](reproduction.zip)
-- [Verification notes](global-verification.md)
+- [Download the reproduction bundle](reproduction.zip)
 
 ## Scope
 
