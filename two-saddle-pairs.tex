@@ -233,6 +233,10 @@ if neither level is a boundary. For either assignment of stability
 one can choose a single curve realizing the pair for all small $\tau>0$.
 \end{theorem}
 
+These restrictions concern coexistence. Every individual level,
+including a complete two-saddle loop, occurs on a polynomial arc
+with exactly one limit cycle (Corollary~\ref{cor:onearc}).
+
 The table counts unordered types with repetition, retaining the side
 and ignoring continuous choices of energy, $u$, and stability. A line
 means $X_H+\epsilon X_1$ with $X_1$ fixed. Some entries for lines
@@ -323,16 +327,25 @@ $q$ and $1/q$ over the disks bounded by limiting ovals give a
 curve of moment ratios. At a moving boundary the average of $1/q$
 can diverge even when its normalized coefficient tends to zero.
 
-This explains the difference between \eqref{eq:symmetric} and the
-exclusion of simultaneous bifurcations in \cite[p.~320]{GI}.
-There the two limiting linear equations, one at each loop, involve
-only the constant and linear terms when the coefficient of the
-inverse moment vanishes in the first nonzero variation. The expansion
-in \cite[p.~309, (3)--(5)]{GI} is uniform on compact domains of
-regularity. In \eqref{eq:symmetric} the product of the small
-coefficient and the growing inverse moment contributes at leading
-order at both loops. We quantify this effect in
-Section~\ref{sec:direction}.
+When the inverse moment is absent from the first nonzero Melnikov
+function, the two linear equations of Gavrilov and Iliev
+\cite[p.~320]{GI} have only the trivial solution. The exclusion of
+simultaneous bifurcations from the two loops holds along every arc
+analytic at the base (Section~\ref{sec:jets}) but fails for unrestricted
+perturbations. The expansion in \cite[p.~309, (3)--(5)]{GI} is uniform
+on compact sets of regular ovals. In \eqref{eq:symmetric}, however,
+the minimum of $q=|x|$ on each cycle is $u^{1/2+o(1)}$
+(Section~\ref{sec:twofinite}). Put $\ell=\log(1/u)$ and let
+$\xi_s(u),\eta_s(u)$ denote the averages of $q,1/q$ in
+\eqref{eq:areas} for the cycle on side $s$. By \eqref{eq:params},
+\eqref{eq:logeta} and \eqref{eq:onesided}, for $s=\pm1$,
+\[
+ A_s=0,\qquad \frac{C_s}{B_s}=-\frac{2}{3\ell}\to0,\qquad
+ \eta_s(u)\sim\frac{2\ell}{\pi},\qquad
+ \frac{C_s}{B_s}\eta_s(u)=-\xi_s(u)\longrightarrow-\frac{4}{3\pi}.
+\]
+On each fixed regular oval the normalized inverse moment term tends
+to zero. On each of the two moving cycles it cancels $\xi_s(u)$ exactly.
 
 We compare two passages from the same minimum. At a stationary value
 of their difference, time integrals control the inverse term and
