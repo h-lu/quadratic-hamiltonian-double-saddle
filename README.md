@@ -35,7 +35,3 @@ The reference environment is Python 3.14.4. For a single group of checks, append
 Haibo Lu (2026), *Pairs of Limit Cycles near Quadratic Hamiltonian Two-Saddle Loops*, Zenodo, [version 2](https://doi.org/10.5281/zenodo.25144829) · [GitHub snapshot v2.0.0](https://github.com/h-lu/quadratic-hamiltonian-double-saddle/tree/v2.0.0).
 
 The [all-versions DOI](https://doi.org/10.5281/zenodo.25138280) points to the latest version.
-
-## Earlier version
-
-The 28-page version focuses on the sharp two-cycle bound and its attainment. It remains available at the [archived repository snapshot](https://github.com/h-lu/quadratic-hamiltonian-double-saddle/tree/two-cycles-28p-v1) and on [Zenodo](https://doi.org/10.5281/zenodo.25138281).
