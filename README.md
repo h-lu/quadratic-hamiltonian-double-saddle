@@ -1,9 +1,11 @@
 # Pairs of Limit Cycles near Quadratic Hamiltonian Two-Saddle Loops
 
-[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25144829.svg)](https://doi.org/10.5281/zenodo.25144829)
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25148458.svg)](https://doi.org/10.5281/zenodo.25148458)
 
 **Haibo Lu · Shanghai Institute of Technology**  
 [Read the paper (PDF)](two-saddle-pairs.pdf) · [Reproducibility materials](#reproduce-the-checks)
+
+**Version 3** clarifies single-cycle realization versus two-cycle coexistence and quantifies the nonuniform effect of the inverse moment near the two loops. The theorems, proofs, and verification code are unchanged from [version 2](https://doi.org/10.5281/zenodo.25144829).
 
 ## What the paper proves
 
@@ -32,6 +34,6 @@ The reference environment is Python 3.14.4. For a single group of checks, append
 
 ## Cite
 
-Haibo Lu (2026), *Pairs of Limit Cycles near Quadratic Hamiltonian Two-Saddle Loops*, Zenodo, [version 2](https://doi.org/10.5281/zenodo.25144829) · [GitHub snapshot v2.0.0](https://github.com/h-lu/quadratic-hamiltonian-double-saddle/tree/v2.0.0).
+Haibo Lu (2026), *Pairs of Limit Cycles near Quadratic Hamiltonian Two-Saddle Loops*, Zenodo, [version 3](https://doi.org/10.5281/zenodo.25148458) · [GitHub snapshot v2.0.1](https://github.com/h-lu/quadratic-hamiltonian-double-saddle/tree/v2.0.1).
 
 The [all-versions DOI](https://doi.org/10.5281/zenodo.25138280) points to the latest version.
