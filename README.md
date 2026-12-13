@@ -1,33 +1,37 @@
-# Two limit cycles in quadratic perturbations of cubic Hamiltonians
+# Pairs of Limit Cycles near Quadratic Hamiltonian Two-Saddle Loops
 
-Research manuscript by Haibo Lu (Shanghai Institute of Technology), dated December 13, 2026.
+**Haibo Lu · Shanghai Institute of Technology**  
+[Read the paper (PDF)](two-saddle-pairs.pdf) · [Reproducibility materials](#reproduce-the-checks)
 
-- [Read the manuscript](output/pdf/two-cycles.pdf)
-- [LaTeX source](two-cycles.tex)
-- [Download the reproduction bundle](reproduction.zip)
+## What the paper proves
 
-## Scope
+A small quadratic perturbation of a quadratic Hamiltonian field with a finite two-saddle loop has at most two limit cycles in the whole plane, counted with multiplicity. Two distinct cycles have opposite stability. The paper then asks a sharper question: **if both cycles exist in the same perturbed field, where can they come from together?**
 
-The manuscript studies real quadratic perturbations of cubic Hamiltonian systems. Theorem 1.1 concerns a finite Hamiltonian two-saddle loop and its closed period annulus. Theorem 1.2 gives a whole-plane upper bound of two for base Hamiltonians with four distinct complex critical points and exactly three critical values; the bound is attained when the base field has a real center. The whole-plane result is not a bound for arbitrary quadratic systems, nor a statement for all degenerate base fields.
+- **Which pairs can occur.** The classification distinguishes nested cycles from cycles in separate nests and tracks their limiting levels: a center, a regular oval, a finite loop, or the region of a focus arriving from infinity.
+- **How to realize them.** The paper constructs perturbations that place both cycles simultaneously. In suitable two-parameter families, their positions provide coordinates on a triangle for nested cycles and a square for cycles in separate nests.
+- **Why the perturbation path matters.** Smooth curves, analytic arcs, and straight lines in parameter space give different lists. On an arc analytic at the base, a cycle approaching a finite two-saddle loop rules out a second cycle.
+
+## Main idea
+
+A bound on each loop or annulus in isolation cannot decide which two cycles coexist. The proof studies both cycles in the same perturbed field: it couples the return conditions on the available sides and includes the rescaled return near infinity. The simultaneous placement constructions then show which allowed pairs are attained.
 
 ## Reproduce the checks
 
-Use Python 3 and the versions in `requirements.txt`. Run from the repository root:
+All verification materials are in [`reproduction/`](reproduction/). The paper PDF and its self-contained LaTeX source are at the repository root.
+
+The [runnable Python script](reproduction/two_saddle_checks.py) contains all the inputs. It is byte-for-byte identical to the [text attachment](reproduction/two-saddle-checks.txt) embedded in the PDF. See the [reference output](reproduction/reproduction-output.txt) and [pinned dependencies](reproduction/requirements.txt). It checks algebraic identities, validates pairs of hyperbolic cycles in 20 concrete quadratic fields using interval arithmetic, and checks five threshold brackets. The paper gives the analytic proofs of the neighborhood and asymptotic statements.
 
 ```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python3 -m pip install -r requirements.txt
-sha256sum -c SHA256SUMS
-python3 -B verify_global.py
-python3 -B verify.py
-python3 -B verify_hyperbolic.py
+python -m pip install -r reproduction/requirements.txt
+python reproduction/two_saddle_checks.py
 ```
 
-The scripts check algebraic identities and interval certificates for the exhibit; they do not replace the analytical proof of the upper bound.
+The reference environment is Python 3.14.4. For a single group of checks, append `algebra`, `returns`, or `integrals`. To rebuild the paper from its self-contained [LaTeX source](two-saddle-pairs.tex), run `latexmk -pdf two-saddle-pairs.tex`.
 
-To rebuild the manuscript, use a TeX Live installation with `latexmk`, AMS-LaTeX, Latin Modern and TikZ:
+## Cite
 
-```sh
-latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build two-cycles.tex
-```
+Haibo Lu (2026), *Pairs of Limit Cycles near Quadratic Hamiltonian Two-Saddle Loops*, manuscript, [v2.0.0](https://github.com/h-lu/quadratic-hamiltonian-double-saddle/tree/v2.0.0).
+
+## Earlier version
+
+The 28-page version focuses on the sharp two-cycle bound and its attainment. It remains available at the [archived repository snapshot](https://github.com/h-lu/quadratic-hamiltonian-double-saddle/tree/two-cycles-28p-v1) and on [Zenodo](https://doi.org/10.5281/zenodo.25138281).
