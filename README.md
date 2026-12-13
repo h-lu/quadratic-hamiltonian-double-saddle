@@ -1,5 +1,7 @@
 # Pairs of Limit Cycles near Quadratic Hamiltonian Two-Saddle Loops
 
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25144829.svg)](https://doi.org/10.5281/zenodo.25144829)
+
 **Haibo Lu · Shanghai Institute of Technology**  
 [Read the paper (PDF)](two-saddle-pairs.pdf) · [Reproducibility materials](#reproduce-the-checks)
 
@@ -30,7 +32,9 @@ The reference environment is Python 3.14.4. For a single group of checks, append
 
 ## Cite
 
-Haibo Lu (2026), *Pairs of Limit Cycles near Quadratic Hamiltonian Two-Saddle Loops*, manuscript, [v2.0.0](https://github.com/h-lu/quadratic-hamiltonian-double-saddle/tree/v2.0.0).
+Haibo Lu (2026), *Pairs of Limit Cycles near Quadratic Hamiltonian Two-Saddle Loops*, Zenodo, [version 2](https://doi.org/10.5281/zenodo.25144829) · [GitHub snapshot v2.0.0](https://github.com/h-lu/quadratic-hamiltonian-double-saddle/tree/v2.0.0).
+
+The [all-versions DOI](https://doi.org/10.5281/zenodo.25138280) points to the latest version.
 
 ## Earlier version
 
