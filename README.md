@@ -1,6 +1,8 @@
 # Pairs of Limit Cycles near Quadratic Hamiltonian Two-Saddle Loops
 
 [![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25148458.svg)](https://doi.org/10.5281/zenodo.25148458)
+[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-3951a3)](#lean-formalization)
+[![Lean verification](https://github.com/h-lu/quadratic-hamiltonian-double-saddle/actions/workflows/lean.yml/badge.svg?branch=lean-theorem-1.1)](https://github.com/h-lu/quadratic-hamiltonian-double-saddle/actions/workflows/lean.yml)
 
 **Haibo Lu · Shanghai Institute of Technology**  
 [Read the paper (PDF)](two-saddle-pairs.pdf) · [Reproducibility materials](#reproduce-the-checks)
@@ -18,6 +20,31 @@ A small quadratic perturbation of a quadratic Hamiltonian field with a finite tw
 ## Main idea
 
 A bound on each loop or annulus in isolation cannot decide which two cycles coexist. The proof studies both cycles in the same perturbed field: it couples the return conditions on the available sides and includes the rescaled return near infinity. The simultaneous placement constructions then show which allowed pairs are attained.
+
+## Lean formalization
+
+[Theorem 1.1 of the v3 paper](two-saddle-pairs.pdf) is formalized in Lean 4 as
+[`TwoSaddlePairs.theorem_1_1`](formalization/TwoSaddlePairs/Main.lean).
+The proof covers the bound of two limit cycles in the whole plane counted with
+multiplicities, opposite stability of two distinct cycles, and exact cyclicity two
+of each two-saddle loop and its closed period annulus. Theorems 1.2 and 1.3
+are not part of this formalization.
+
+- [Source and theorem correspondence](formalization/CORRESPONDENCE.md)
+- [Tagged Lean snapshot](https://github.com/h-lu/quadratic-hamiltonian-double-saddle/tree/lean-thm1.1-v1.0.0)
+
+With [Elan](https://github.com/leanprover/elan) installed, run:
+
+```sh
+cd formalization
+lake exe cache get
+./check.sh
+```
+
+The script builds the package, replays the proof with `leanchecker --fresh`,
+and checks the theorem and four independent checks against Lean's standard
+axioms (`propext`, `Classical.choice`, and `Quot.sound`). The Lean and Mathlib
+versions are pinned. This check is separate from the numerical certificates below.
 
 ## Reproduce the checks
 
