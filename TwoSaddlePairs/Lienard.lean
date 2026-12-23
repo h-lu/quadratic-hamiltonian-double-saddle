@@ -1,7 +1,12 @@
-import TwoSaddlePairs.Defs
-import TwoSaddlePairs.Flow
-import TwoSaddlePairs.Poincare
-import TwoSaddlePairs.NormalForm
+module
+
+public import TwoSaddlePairs.Defs
+public import TwoSaddlePairs.Flow
+public import TwoSaddlePairs.Poincare
+public import TwoSaddlePairs.NormalForm
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+
+@[expose] public section
 
 /-!
 # Separating Line, Liénard Coordinates, Energy Balance, and Localization
@@ -27,7 +32,7 @@ namespace TwoSaddlePairs
 open scoped Topology Interval
 open Filter Set
 
-private abbrev NormalParams.normalField (p : NormalParams) : QuadField :=
+abbrev NormalParams.normalField (p : NormalParams) : QuadField :=
   TwoSaddlePairs.normalField p
 
 private lemma NormalParams.norm_components_le (p : NormalParams) :
@@ -37,13 +42,13 @@ private lemma NormalParams.norm_components_le (p : NormalParams) :
     norm_le_pi_norm (NormalParams.toFin p) i
   exact ⟨h 0, h 1, h 2, h 3, h 4, h 5, h 6⟩
 
-@[simp] private lemma NormalParams.sub_k (p q : NormalParams) : (p - q).k = p.k - q.k := rfl
-@[simp] private lemma NormalParams.sub_ρ (p q : NormalParams) : (p - q).ρ = p.ρ - q.ρ := rfl
-@[simp] private lemma NormalParams.sub_b (p q : NormalParams) : (p - q).b = p.b - q.b := rfl
-@[simp] private lemma NormalParams.sub_c (p q : NormalParams) : (p - q).c = p.c - q.c := rfl
-@[simp] private lemma NormalParams.sub_d (p q : NormalParams) : (p - q).d = p.d - q.d := rfl
-@[simp] private lemma NormalParams.sub_α (p q : NormalParams) : (p - q).α = p.α - q.α := rfl
-@[simp] private lemma NormalParams.sub_β (p q : NormalParams) : (p - q).β = p.β - q.β := rfl
+@[simp] lemma NormalParams.sub_k (p q : NormalParams) : (p - q).k = p.k - q.k := rfl
+@[simp] lemma NormalParams.sub_ρ (p q : NormalParams) : (p - q).ρ = p.ρ - q.ρ := rfl
+@[simp] lemma NormalParams.sub_b (p q : NormalParams) : (p - q).b = p.b - q.b := rfl
+@[simp] lemma NormalParams.sub_c (p q : NormalParams) : (p - q).c = p.c - q.c := rfl
+@[simp] lemma NormalParams.sub_d (p q : NormalParams) : (p - q).d = p.d - q.d := rfl
+@[simp] lemma NormalParams.sub_α (p q : NormalParams) : (p - q).α = p.α - q.α := rfl
+@[simp] lemma NormalParams.sub_β (p q : NormalParams) : (p - q).β = p.β - q.β := rfl
 
 /-! ## Section 1: Separating line `x = 0` -/
 

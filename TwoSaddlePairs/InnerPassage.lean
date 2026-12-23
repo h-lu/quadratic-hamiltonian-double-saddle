@@ -1,4 +1,8 @@
-import TwoSaddlePairs.MelnikovReturn
+module
+
+public import TwoSaddlePairs.MelnikovReturn
+
+@[expose] public section
 
 /-!
 # Boundary Passage: Two Arrivals (`eq:F`..`eq:timebounds`, `lem:two`)
@@ -2327,7 +2331,7 @@ structure InnerBounds (lp : LienardParams) (a z₀ : ℝ) where
     (c_F / 512) * (z - m) * (z - a) * omega lp z ^ 2 ≤ innerE lp z m ∧
       innerE lp z m ≤ C_F * (z - m) * (z - a) * omega lp z ^ 2
 
-private lemma omega_sq_eq {lp : LienardParams} {z : ℝ} (hz : 0 ≤ z) :
+lemma omega_sq_eq {lp : LienardParams} {z : ℝ} (hz : 0 ≤ z) :
     omega lp z ^ 2 = lp.σ + z ^ lp.k := by
   dsimp [omega]
   exact Real.sq_sqrt (add_nonneg lp.hσ_pos.le (Real.rpow_nonneg hz _))
@@ -2370,9 +2374,9 @@ noncomputable def eq_F_bounds_to_InnerBounds {lp : LienardParams} {a z₀ c_F C_
   refine ⟨c_F, C_F, e, hcF, hCF, hk_lo, hk_hi, he_small, ha_nn, ha_lt,
     fun z hz => ?_, fun z hz => ?_, fun z hz => (hpt z hz).2.2.2.2, fun m z ham hmz hzz => ?_⟩
   · have hz_nn : 0 ≤ z := (ha_nn.trans_lt hz.1).le
-    simpa [omega_sq_eq hz_nn] using ⟨(hpt z hz).1, (hpt z hz).2.1⟩
+    rw [omega_sq_eq hz_nn]; exact ⟨(hpt z hz).1, (hpt z hz).2.1⟩
   · have hz_nn : 0 ≤ z := (ha_nn.trans_lt hz.1).le
-    simpa [omega_sq_eq hz_nn] using ⟨(hpt z hz).2.2.1, (hpt z hz).2.2.2.1⟩
+    rw [omega_sq_eq hz_nn]; exact ⟨(hpt z hz).2.2.1, (hpt z hz).2.2.2.1⟩
   · have hz_nn : 0 ≤ z := (ha_nn.trans ham).trans hmz
     simpa [omega_sq_eq hz_nn] using hE m z ham hmz hzz
 

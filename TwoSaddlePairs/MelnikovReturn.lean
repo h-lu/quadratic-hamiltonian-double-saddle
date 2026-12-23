@@ -1,4 +1,8 @@
-import TwoSaddlePairs.BelowBoundary
+module
+
+public import TwoSaddlePairs.BelowBoundary
+
+@[expose] public section
 
 /-!
 # Below-Boundary Melnikov Return Maps (`Q_reg`, `Q_ctr`) and Area Limits

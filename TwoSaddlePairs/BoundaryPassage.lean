@@ -1,4 +1,8 @@
-import TwoSaddlePairs.Matching
+module
+
+public import TwoSaddlePairs.Matching
+
+@[expose] public section
 
 /-!
 # Boundary passage and slope property (`prop:slope`, `lem:local`, `sec:count`)
@@ -4307,7 +4311,7 @@ private lemma case1_T0_omega_pos_lower (ctx : Case1Ctx) :
       (∫ r in (1 : ℝ)..2, (cs.m n * r) ^ ((cs.lp n).k * ((0 : ℤ) : ℝ)) / wBranch (cs.lp n) (-1) r (cs.m n))) ≤
       cs.ωm n * T_int (cs.lp n) ctx.z₀ (cs.m n) 0 := by
     rw [hsp.1]; exact mul_le_mul_of_nonneg_left (by linarith [hsp.2.1, hsp.2.2.1]) (cs.ωm_pos n).le
-  exact hT2.le.trans hge
+  simpa only [A_02, Int.cast_zero] using hT2.le.trans (by simpa only [Int.cast_zero] using hge)
 
 private lemma case1_neg1_slope (ctx : Case1Ctx) :
     ∀ ε > 0, ∀ᶠ n in atTop,
@@ -4337,7 +4341,7 @@ private lemma case1_neg1_slope (ctx : Case1Ctx) :
         (∫ r in (1 : ℝ)..2, (cs.m n * r) ^ ((cs.lp n).k * ((-1 : ℤ) : ℝ)) / wBranch (cs.lp n) (-1) r (cs.m n))) ≤
         cs.ωm n * cs.Q n * T_int (cs.lp n) ctx.z₀ (cs.m n) (-1) := by
       rw [hsp.1]; exact mul_le_mul_of_nonneg_left (by linarith [hsp.2.1, hsp.2.2.1]) hωQ_nn
-    exact hT2.le.trans hge
+    simpa only [A_2, Int.cast_neg, Int.cast_one] using hT2.le.trans (by simpa only [Int.cast_neg, Int.cast_one] using hge)
   intro ε hε
   obtain ⟨N_nat, hN_gt⟩ := exists_nat_gt (max 2 (12 * C_tl / (ε * A_2)) ^ (4 / 7 : ℝ))
   let N : ℝ := max 2 (N_nat : ℝ)
@@ -4943,7 +4947,7 @@ private lemma case1_zero_slope_lam1 (ctx : Case1Ctx) (hl1 : ctx.seq.lam0 = 1) :
         cs.ωm n * ((∫ r in (1 : ℝ)..N, (cs.m n * r) ^ ((cs.lp n).k * ((0 : ℤ) : ℝ)) /
           wBranch (cs.lp n) 1 r (cs.m n)) +
           (∫ r in (1 : ℝ)..N, (cs.m n * r) ^ ((cs.lp n).k * ((0 : ℤ) : ℝ)) /
-          wBranch (cs.lp n) (-1) r (cs.m n))) := le_of_lt hTN
+          wBranch (cs.lp n) (-1) r (cs.m n))) := le_of_lt (by simpa only [Int.cast_zero, Set.mem_preimage, Set.mem_Ioi] using hTN)
     linarith [hTN_le, hAN_ge, hge, hK]
   intro ε hε
   filter_upwards [hd_bd, hT0_top.eventually (Filter.Ioi_mem_atTop (M_d / ε))] with n hd hT

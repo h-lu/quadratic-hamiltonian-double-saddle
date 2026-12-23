@@ -1,5 +1,9 @@
-import TwoSaddlePairs.Lienard
-import TwoSaddlePairs.Curvature
+module
+
+public import TwoSaddlePairs.Lienard
+public import TwoSaddlePairs.Curvature
+
+@[expose] public section
 
 /-!
 # Below-Boundary Melnikov and Return-Map Analysis (`sec:mom`)
@@ -2059,7 +2063,7 @@ lemma exists_e_ctr {b₀ c₀ s c : ℝ} (hval : ValidBaseParams b₀ c₀)
     have h2 := (differentiableAt_wellU0 b₀ c₀ s c p).hasDerivAt
     have hd_comp : HasDerivAt (fun e => wellU0 b₀ c₀ s c (e ^ 2))
         (deriv (wellU0 b₀ c₀ s c) p * (2 * e₀)) e₀ := by
-      rw [← he₀_sq] at h2; exact (h2.comp e₀ hsq).congr_deriv (by rw [he₀_sq])
+      rw [← he₀_sq] at h2; exact (HasDerivAt.comp e₀ (h := fun e : ℝ => e ^ 2) h2 hsq).congr_deriv (by rw [he₀_sq])
     rw [hfn, hd_comp.deriv, hdUp]
     exact mul_ne_zero (neg_ne_zero.mpr (div_ne_zero (mul_ne_zero two_pos.ne' hc.ne')
       (pow_ne_zero 2 hp.ne'))) (mul_ne_zero two_pos.ne' he₀_pos.ne')
@@ -2073,7 +2077,7 @@ lemma exists_e_ctr {b₀ c₀ s c : ℝ} (hval : ValidBaseParams b₀ c₀)
     have h2 := (differentiableAt_wellU0 b₀ c₀ s c p).hasDerivAt
     have hw : HasDerivAt (fun z => wellU0 b₀ c₀ s c (z ^ 2))
         (deriv (wellU0 b₀ c₀ s c) p * (2 * e₀)) e₀ := by
-      rw [← he₀_sq] at h2; exact (h2.comp e₀ hsq).congr_deriv (by rw [he₀_sq])
+      rw [← he₀_sq] at h2; exact (HasDerivAt.comp e₀ (h := fun e : ℝ => e ^ 2) h2 hsq).congr_deriv (by rw [he₀_sq])
     have hd_zu : HasDerivAt (fun z => z * wellU0 b₀ c₀ s c (z ^ 2))
         (wellU0 b₀ c₀ s c p + e₀ * (deriv (wellU0 b₀ c₀ s c) p * (2 * e₀))) e₀ := by
       have hm := (hasDerivAt_id e₀).mul hw

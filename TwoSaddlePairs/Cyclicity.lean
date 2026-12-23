@@ -1,4 +1,8 @@
-import TwoSaddlePairs.PlaneBound
+module
+
+public import TwoSaddlePairs.PlaneBound
+
+@[expose] public section
 
 /-!
 # Cyclicity Two Lower Bound and Cyclicity of the Two-Saddle Loop & Period Annulus
@@ -155,7 +159,7 @@ private lemma singleOval_pt_decomp {lp : LienardParams} {wr : WellRootData lp}
       have h1 := hstep (-(a : ℤ) - 1)
       have h2 : ((-(a : ℤ) - 1 + 1 : ℤ) : ℝ) = (-(a : ℤ) : ℝ) := by push_cast; ring
       rw [h2] at h1
-      exact h1.symm.trans ih
+      exact h1.symm.trans (by simpa only [Int.cast_neg] using ih)
   have hγ_eq : so.γ t = so.γ (lp.δ * τ') := by
     have ht_eq : t = lp.δ * (τ' + (k : ℝ) * so.T_L) := by dsimp [τ', τ]; field_simp [lp.hδ_pos.ne']; ring
     rw [ht_eq]; exact hper_int k

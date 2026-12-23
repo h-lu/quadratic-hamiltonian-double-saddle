@@ -1,22 +1,27 @@
-import Mathlib.Analysis.Analytic.Binomial
-import Mathlib.Analysis.Analytic.Composition
-import Mathlib.Analysis.Analytic.IteratedFDeriv
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
-import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
-import Mathlib.Analysis.Calculus.UniformLimitsDeriv
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
-import Mathlib.RingTheory.PowerSeries.Derivative
-import Mathlib.RingTheory.PowerSeries.Substitution
+module
+
+public import Mathlib.Analysis.Analytic.Binomial
+public import Mathlib.Analysis.Analytic.Composition
+public import Mathlib.Analysis.Analytic.IteratedFDeriv
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Analytic.Uniqueness
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+public import Mathlib.RingTheory.PowerSeries.Derivative
+public import Mathlib.RingTheory.PowerSeries.Substitution
+
+@[expose] public section
 
 /-!
 # Curvature of Abelian Integral Ratios for Two-Saddle Pairs
@@ -4421,7 +4426,7 @@ lemma a_coeff_zero_eq_trig (lam : ℝ) (n : ℕ) :
   have hf_iter : iteratedDeriv (2 * n) f 0 =
       (1 / In) * ∫ θ in (0 : ℝ)..(Real.pi / 2), Φ (2 * n) 0 θ := by
     have hev : f =ᶠ[𝓝 (0 : ℝ)] fun t ↦ (1 / In) * ∫ θ in (0 : ℝ)..(Real.pi / 2), Φ 0 t θ := by
-      filter_upwards [continuous_abs.continuousAt.eventually (Iio_mem_nhds hrt_pos)] with t ht
+      filter_upwards [continuous_abs.continuousAt.eventually (Iio_mem_nhds (show |(0 : ℝ)| < rt by simpa using hrt_pos))] with t ht
       exact h_eq_f t ht
     rw [hev.iteratedDeriv_eq (2 * n), iteratedDeriv_const_mul_field,
       h_iter (2 * n) 0 (by simpa using hrt_pos)]
@@ -5365,7 +5370,7 @@ noncomputable def ψ_weight (lam v : ℝ) : ℝ :=
 
 /-- Taylor coefficients `c_n` of `ψ(v) = ∑_{n≥1} c_n v^n` defined recursively by `c_0 = 0`,
 `n * a_n = ∑_{j=0}^n c_j * a_{n-j}`. -/
-private noncomputable def c_weight_step (lam : ℝ) (n : ℕ) (f : ∀ m, m < n → ℝ) : ℝ :=
+noncomputable def c_weight_step (lam : ℝ) (n : ℕ) (f : ∀ m, m < n → ℝ) : ℝ :=
   match n with
   | 0 => 0
   | m + 1 => (m + 1 : ℝ) * a_coeff lam 0 (m + 1) -

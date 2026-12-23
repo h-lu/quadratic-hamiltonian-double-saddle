@@ -1,0 +1,42 @@
+version: "v0.4"
+project:
+  name: "Pairs of limit cycles near quadratic Hamiltonian two-saddle loops"
+  description: >-
+    Formalization of Theorem 1.1 of Haibo Lu's paper (Zenodo version 3,
+    59 pages). For every real cubic Hamiltonian with at least one finite
+    two-saddle loop, nearby real quadratic fields have total limit-cycle
+    multiplicity at most two in the entire plane; two distinct cycles are
+    hyperbolic and have opposite stability. Each finite two-saddle loop and
+    its closed period annulus have cyclicity exactly two. The sole Comparator
+    target TwoSaddlePairs.theorem_1_1 is the original theorem, with the
+    intrinsic definitions in the independent Challenge. No claims for
+    Theorems 1.2 or 1.3 are included.
+  authors: ["Haibo Lu"]
+  responsible_maintainers: ["Haibo Lu"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.DS"]
+  msc2020: ["34C05", "34C07", "34C23"]
+sources:
+  - title: "Pairs of limit cycles near quadratic Hamiltonian two-saddle loops"
+    authors: ["Haibo Lu"]
+    type: paper
+    id: "10.5281/zenodo.25148458"
+    location: "https://github.com/h-lu/quadratic-hamiltonian-double-saddle/blob/a006a288277f768672139de2d58df51666369df2/two-saddle-pairs.pdf"
+    relationship: formalizes
+    note: "Theorem 1.1 only, as stated in TwoSaddlePairs.theorem_1_1."
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.36.0 and pinned Mathlib; independent Challenge and module-visibility migration."
+  notes: "AI-assisted formalization of the named author's mathematics."
+review:
+  status: "Local complete build and native Comparator accepted"
+  notes: "The original theorem and intrinsic definitions were independently matched by the sandboxed native Comparator. Lean default kernel accepted the complete target, with only the three standard axioms. No independent human peer review is claimed."
+alignment:
+  statements:
+    - source: "Theorem 1.1"
+      lean: "TwoSaddlePairs.theorem_1_1"
+      module: "Solution"
+      status: "proved"

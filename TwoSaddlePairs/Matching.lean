@@ -1,4 +1,8 @@
-import TwoSaddlePairs.InnerPassage
+module
+
+public import TwoSaddlePairs.InnerPassage
+
+@[expose] public section
 
 /-!
 # Boundary Passage: Matching `Δ`, `eq:timebounds`, `lem:two`, and Boundary Stability
@@ -1527,7 +1531,7 @@ lemma T_int_zero_lower_piece {lp : LienardParams} {a z₀ m z₁ : ℝ}
       _ = ∫ _ in (z₁ / 2)..z₁, 2 / (Real.sqrt (3 * ib.C_F) * z₁ * omega lp z₁) := by
           rw [intervalIntegral.integral_const, smul_eq_mul]
       _ ≤ ∫ z in (z₁ / 2)..z₁, z ^ (lp.k * (0 : ℝ)) * (1 / vPos lp z m + 1 / vNeg lp z m) :=
-          intervalIntegral.integral_mono_on hh_z₁ intervalIntegrable_const hi_h_z1 hpt
+          intervalIntegral.integral_mono_on hh_z₁ intervalIntegrable_const (by simpa only [Int.cast_zero] using hi_h_z1) hpt
   have hsimp : (z₁ / 2) * (2 / (Real.sqrt (3 * ib.C_F) * z₁ * omega lp z₁)) =
       1 / (Real.sqrt (3 * ib.C_F) * omega lp z₁) := by
     field_simp [hz₁_pos.ne']
@@ -1570,7 +1574,7 @@ lemma T_int_one_upper {lp : LienardParams} {a z₀ m r₁ : ℝ}
       exact mul_le_mul_of_nonneg_right hpow (inv_vSum_nonneg_on ib ham hz.1 (hz.2.trans hr₁_le))
     calc ∫ z in m..r₁, z ^ (lp.k * (1 : ℝ)) * (1 / vPos lp z m + 1 / vNeg lp z m)
         ≤ ∫ z in m..r₁, r₁ ^ (7 / 4 : ℝ) * (z ^ (lp.k * (0 : ℝ)) * (1 / vPos lp z m + 1 / vNeg lp z m)) :=
-          intervalIntegral.integral_mono_on hm_r₁ hi1_L (hi0_L.const_mul _) hpt
+          intervalIntegral.integral_mono_on hm_r₁ (by simpa only [Int.cast_one] using hi1_L) (by simpa only [Int.cast_zero] using hi0_L.const_mul _) hpt
       _ = r₁ ^ (7 / 4 : ℝ) * ∫ z in m..r₁, z ^ (lp.k * (0 : ℝ)) * (1 / vPos lp z m + 1 / vNeg lp z m) :=
           intervalIntegral.integral_const_mul _ _
       _ ≤ r₁ ^ (7 / 4 : ℝ) * T_int lp z₀ m 0 := by
@@ -1622,7 +1626,7 @@ lemma T_int_one_upper {lp : LienardParams} {a z₀ m r₁ : ℝ}
       exact (mul_le_mul_of_nonneg_right hpow_le1 (inv_vSum_nonneg_on ib ham hmz_lt.le hz.2)).trans
         ((one_mul _).le.trans hsum_hi)
     calc ∫ z in r₁..z₀, z ^ (lp.k * (1 : ℝ)) * (1 / vPos lp z m + 1 / vNeg lp z m)
-        ≤ ∫ _ in r₁..z₀, M_tail := intervalIntegral.integral_mono_on hr₁_le hi1_R intervalIntegrable_const hpt
+        ≤ ∫ _ in r₁..z₀, M_tail := intervalIntegral.integral_mono_on hr₁_le (by simpa only [Int.cast_one] using hi1_R) intervalIntegrable_const hpt
       _ = (z₀ - r₁) * M_tail := by rw [intervalIntegral.integral_const, smul_eq_mul]
       _ ≤ z₀ * M_tail := mul_le_mul_of_nonneg_right (by linarith) (div_nonneg two_pos.le hden_pos.le)
   dsimp [T_int]
@@ -1708,7 +1712,7 @@ lemma T_int_zero_log_lower {lp : LienardParams} {a z₀ m : ℝ}
             rw [intervalIntegral.integral_const_mul, integral_inv_of_pos (by linarith) hz₀_pos]
       _ ≤ ∫ z in (2 * m)..z₀,
             z ^ (lp.k * (0 : ℝ)) * (1 / vPos lp z m + 1 / vNeg lp z m) :=
-            intervalIntegral.integral_mono_on h2m hinv_int hi0_R hpt
+            intervalIntegral.integral_mono_on h2m hinv_int (by simpa only [Int.cast_zero] using hi0_R) hpt
   dsimp [T_int]; linarith [hsp0, hnnL, hR_lo]
 
 lemma T_int_neg1_lower {lp : LienardParams} {a z₀ m : ℝ}
@@ -1773,7 +1777,7 @@ lemma T_int_neg1_lower {lp : LienardParams} {a z₀ m : ℝ}
     calc m * c_pt = (3 * m - 2 * m) * c_pt := by ring
       _ = ∫ _ in (2 * m)..(3 * m), c_pt := by rw [intervalIntegral.integral_const, smul_eq_mul]
       _ ≤ ∫ z in (2 * m)..(3 * m), z ^ (lp.k * (-1 : ℝ)) * (1 / vPos lp z m + 1 / vNeg lp z m) :=
-          intervalIntegral.integral_mono_on h2m_3m intervalIntegrable_const hi2 hpt
+          intervalIntegral.integral_mono_on h2m_3m intervalIntegrable_const (by simpa only [Int.cast_neg, Int.cast_one] using hi2) hpt
   have h3pow : (3 : ℝ) ^ lp.k ≤ 27 := by
     have h1 := Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 3)
       (by linarith [ib.hk_hi] : lp.k ≤ (3 : ℝ))
@@ -1853,7 +1857,7 @@ lemma T_int_zero_le_neg1 {lp : LienardParams} {a z₀ m : ℝ}
         (2 * m) ^ lp.k * (z ^ (lp.k * (-1 : ℝ)) * (1 / vPos lp z m + 1 / vNeg lp z m)) by ring]
     calc ∫ z in m..(2 * m), z ^ (lp.k * (0 : ℝ)) * (1 / vPos lp z m + 1 / vNeg lp z m)
         ≤ ∫ z in m..(2 * m), (2 * m) ^ lp.k * (z ^ (lp.k * (-1 : ℝ)) * (1 / vPos lp z m + 1 / vNeg lp z m)) :=
-          intervalIntegral.integral_mono_on h2m hi0_L (hin_L.const_mul _) hpt
+          intervalIntegral.integral_mono_on h2m (by simpa only [Int.cast_zero] using hi0_L) (by simpa only [Int.cast_neg, Int.cast_one] using hin_L.const_mul _) hpt
       _ = (2 * m) ^ lp.k * ∫ z in m..(2 * m), z ^ (lp.k * (-1 : ℝ)) * (1 / vPos lp z m + 1 / vNeg lp z m) :=
           intervalIntegral.integral_const_mul _ _
       _ ≤ (2 * m) ^ lp.k * T_int lp z₀ m (-1) := by
@@ -1894,7 +1898,7 @@ lemma T_int_zero_le_neg1 {lp : LienardParams} {a z₀ m : ℝ}
       linarith [add_le_add hp1 hn1, heq]
     calc ∫ z in (2 * m)..z₀, z ^ (lp.k * (0 : ℝ)) * (1 / vPos lp z m + 1 / vNeg lp z m)
         ≤ ∫ z in (2 * m)..z₀, (4 / (Real.sqrt (ib.c_F / 512) * omega lp m)) * z⁻¹ :=
-          intervalIntegral.integral_mono_on h2m_z0 hi0_R hinv_int hpt
+          intervalIntegral.integral_mono_on h2m_z0 (by simpa only [Int.cast_zero] using hi0_R) hinv_int hpt
       _ = (4 / (Real.sqrt (ib.c_F / 512) * omega lp m)) * Real.log (z₀ / (2 * m)) := by
           rw [intervalIntegral.integral_const_mul, integral_inv_of_pos (by linarith) (hm_pos.trans hmz₀)]
   dsimp [T_int]

@@ -1,13 +1,17 @@
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Basic
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Mathlib.Analysis.Complex.Circle
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.Data.ENat.Lattice
-import Mathlib.Data.Matrix.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Topology.Connected.Basic
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.Analysis.Complex.Circle
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.ODE.ExistUnique
+public import Mathlib.Data.ENat.Lattice
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Topology.Connected.Basic
+
+@[expose] public section
 
 /-!
 # Core Definitions and Affine/Time-Scaling Invariance
@@ -65,7 +69,6 @@ lemma det2_linearEquiv_ne_zero (L : (ℝ × ℝ) ≃ₗ[ℝ] (ℝ × ℝ)) :
   norm_num [det2] at h1
 
 /-- The space `𝒬 = ℝ¹²` of real planar quadratic vector fields of degree at most two. -/
-@[ext]
 structure QuadField where
   p00 : ℝ
   p10 : ℝ
@@ -79,6 +82,25 @@ structure QuadField where
   q20 : ℝ
   q11 : ℝ
   q02 : ℝ
+
+/-- Fieldwise extensionality, with no module-private generated matcher. -/
+@[ext] protected theorem QuadField.ext {x y : QuadField}
+    (p00 : x.p00 = y.p00)
+    (p10 : x.p10 = y.p10)
+    (p01 : x.p01 = y.p01)
+    (p20 : x.p20 = y.p20)
+    (p11 : x.p11 = y.p11)
+    (p02 : x.p02 = y.p02)
+    (q00 : x.q00 = y.q00)
+    (q10 : x.q10 = y.q10)
+    (q01 : x.q01 = y.q01)
+    (q20 : x.q20 = y.q20)
+    (q11 : x.q11 = y.q11)
+    (q02 : x.q02 = y.q02)
+    : x = y := by
+  cases x
+  cases y
+  simp_all
 
 namespace QuadField
 
@@ -335,7 +357,6 @@ lemma ext_of_eval_eq {Y₁ Y₂ : QuadField} (h : ∀ p, Y₁.eval p = Y₂.eval
 end QuadField
 
 /-- A real cubic polynomial `H(x, y)`. -/
-@[ext]
 structure CubicPoly where
   c00 : ℝ
   c10 : ℝ
@@ -347,6 +368,23 @@ structure CubicPoly where
   c21 : ℝ
   c12 : ℝ
   c03 : ℝ
+
+/-- Fieldwise extensionality, with no module-private generated matcher. -/
+@[ext] protected theorem CubicPoly.ext {x y : CubicPoly}
+    (c00 : x.c00 = y.c00)
+    (c10 : x.c10 = y.c10)
+    (c01 : x.c01 = y.c01)
+    (c20 : x.c20 = y.c20)
+    (c11 : x.c11 = y.c11)
+    (c02 : x.c02 = y.c02)
+    (c30 : x.c30 = y.c30)
+    (c21 : x.c21 = y.c21)
+    (c12 : x.c12 = y.c12)
+    (c03 : x.c03 = y.c03)
+    : x = y := by
+  cases x
+  cases y
+  simp_all
 
 namespace CubicPoly
 
@@ -834,7 +872,7 @@ def HasCyclicity (X₀ : QuadField) (K : Set (ℝ × ℝ)) (N : ℕ) : Prop :=
 
 namespace QuadField
 
-private def compPoly2 (x₀ a b y₀ d e : ℝ) (c00 c10 c01 c20 c11 c02 : ℝ) :
+def compPoly2 (x₀ a b y₀ d e : ℝ) (c00 c10 c01 c20 c11 c02 : ℝ) :
     ℝ × ℝ × ℝ × ℝ × ℝ × ℝ :=
   (c00 + c10 * x₀ + c01 * y₀ + c20 * x₀ ^ 2 + c11 * x₀ * y₀ + c02 * y₀ ^ 2,
    c10 * a + c01 * d + 2 * c20 * x₀ * a + c11 * (x₀ * d + y₀ * a) + 2 * c02 * y₀ * d,

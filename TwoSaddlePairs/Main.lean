@@ -1,4 +1,8 @@
-import TwoSaddlePairs.Cyclicity
+module
+
+public import TwoSaddlePairs.Cyclicity
+
+@[expose] public section
 
 /-!
 # Main Theorem (Theorem 1.1)

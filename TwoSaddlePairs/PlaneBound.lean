@@ -1,4 +1,8 @@
-import TwoSaddlePairs.BoundaryPassageCase2
+module
+
+public import TwoSaddlePairs.BoundaryPassageCase2
+
+@[expose] public section
 
 /-!
 # Global Plane Bound (`PlaneBound`)

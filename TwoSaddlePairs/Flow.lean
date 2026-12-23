@@ -1,8 +1,12 @@
-import TwoSaddlePairs.Defs
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.Topology.ContinuousMap.Compact
+module
+
+public import TwoSaddlePairs.Defs
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.ODE.ExistUnique
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Topology.ContinuousMap.Compact
+
+@[expose] public section
 
 /-!
 # Smoothness of ODE Flows, Variational Equations, and Liouville's Formula
@@ -1550,11 +1554,11 @@ lemma parametricODESolution_joint_contDiffAt {Λ E : Type}
       have hIoo := hqs_in_Ioo s ⟨hs.1, hs.2.le⟩
       have hd := (hSd.1 hab ⟨q.1 * s, hIoo.1.le, hIoo.2.le⟩).hasDerivAt (Icc_mem_nhds hIoo.1 hIoo.2)
       have hm : HasDerivAt (fun r : ℝ => q.1 * r) q.1 s := by simpa using (hasDerivAt_id s).const_mul q.1
-      have hcomp := hd.scomp s hm
+      have hcomp := HasDerivAt.scomp s (h := fun r : ℝ => q.1 * r) hd hm
       have hclamp : clampIcc a b hab (q.1 * s) = ⟨q.1 * s, hIoo.1.le, hIoo.2.le⟩ := by
         ext; exact clampIcc_of_mem hab ⟨hIoo.1.le, hIoo.2.le⟩
       have hw₂_full : HasDerivAt w₂ (q.1 • f (q.2.1, w₂ s)) s := by
-        simpa [w₂, Function.comp_def, hclamp] using hcomp
+        simpa only [w₂, Function.comp_def, hclamp] using hcomp
       exact hw₂_full.hasDerivWithinAt
     have huniq := ODE_solution_unique_of_mem_Icc_right
       (v := fun _ y => q.1 • f (q.2.1, y))

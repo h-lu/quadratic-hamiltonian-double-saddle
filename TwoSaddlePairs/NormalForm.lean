@@ -1,5 +1,10 @@
-import TwoSaddlePairs.Defs
-import Mathlib.Analysis.Calculus.ImplicitContDiff
+module
+
+public import TwoSaddlePairs.Defs
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+
+@[expose] public section
 
 /-!
 # Normal Forms and Geometry of Two-Saddle Loops
@@ -1483,10 +1488,10 @@ theorem base_normal_form (H : CubicPoly) (K : Set (ℝ × ℝ))
         ext <;> simp
       · rcases hne_r with ⟨t, ht⟩
         exact ⟨t, fun heq => ht (reflectX.injective heq)⟩
-      · exact (reflectX.toContinuousAffineEquiv.continuous.tendsto (0, 1)).comp hbot_r |>.congr'
-          (Eventually.of_forall fun _ => rfl)
-      · exact (reflectX.toContinuousAffineEquiv.continuous.tendsto (0, -1)).comp htop_r |>.congr'
-          (Eventually.of_forall fun _ => rfl)
+      · simpa only [Function.comp_def, AffineEquiv.coe_toContinuousAffineEquiv, reflectX_apply, neg_zero] using
+          (reflectX.toContinuousAffineEquiv.continuous.tendsto ((0, 1) : ℝ × ℝ)).comp hbot_r
+      · simpa only [Function.comp_def, AffineEquiv.coe_toContinuousAffineEquiv, reflectX_apply, neg_zero] using
+          (reflectX.toContinuousAffineEquiv.continuous.tendsto ((0, -1) : ℝ × ℝ)).comp htop_r
   rcases hpos_step with ⟨A₃, c₃, b'', c'', γ_r, hc₃, hpush3, hK_img3, hode3, hne3, hbot3, htop3, hpos3⟩
   -- Step 5: Analyze γ_r to get x₁ > 0, ValidBaseParams b'' c'', and scale if c'' = 0
   have hham_zero3 : ∀ t, (baseCubic b'' c'').eval (γ_r t) = 0 := by
@@ -2559,7 +2564,7 @@ lemma isTwoSaddleLoop_baseLoop {b₀ c₀ : ℝ} (h : ValidBaseParams b₀ c₀)
         ring
       have h0 : HasDerivAt (fun _ : ℝ => (0 : ℝ)) (2 * (γ₁₂ t).1 * (γ₁₂ t).2) t := by
         simpa [γ₁₂] using hasDerivAt_const t (0 : ℝ)
-      refine (h0.prodMk hy_deriv).congr_deriv ?_
+      refine HasDerivAt.congr_deriv (HasDerivAt.prodMk h0 hy_deriv) ?_
       rw [hamField_baseCubic_eval]
       simp [γ₁₂]
     · intro heq
@@ -2870,7 +2875,7 @@ lemma isTwoSaddleLoop_baseLoop {b₀ c₀ : ℝ} (h : ValidBaseParams b₀ c₀)
         (hx0.scomp t hm).congr_deriv (by simp)
       have hy : HasDerivAt (fun s => (γ_rev s).2) (X.eval (γ₂₁ (-t))).2 t :=
         ((hy0.scomp t hm).neg).congr_deriv (by simp)
-      refine (hx.prodMk hy).congr_deriv ?_
+      refine HasDerivAt.congr_deriv (HasDerivAt.prodMk hx hy) ?_
       rw [hamField_baseCubic_eval, hamField_baseCubic_eval]
       dsimp [γ_rev]
       ext <;> ring
@@ -3651,7 +3656,7 @@ lemma periodAnnulus_baseCubic {b₀ c₀ : ℝ} (h : ValidBaseParams b₀ c₀) 
           (hx0.scomp t hm).congr_deriv (by simp)
         have hy : HasDerivAt (fun s => (γ_rev s).2) (X.eval (γ (-t))).2 t :=
           ((hy0.scomp t hm).neg).congr_deriv (by simp)
-        refine (hx.prodMk hy).congr_deriv ?_
+        refine HasDerivAt.congr_deriv (HasDerivAt.prodMk hx hy) ?_
         rw [hamField_baseCubic_eval, hamField_baseCubic_eval]
         dsimp [γ_rev]; ext <;> ring
       have hrev_eq : ∀ t, γ_rev t = γ t :=
@@ -3674,7 +3679,7 @@ lemma periodAnnulus_baseCubic {b₀ c₀ : ℝ} (h : ValidBaseParams b₀ c₀) 
           (hx0.scomp t hm).congr_deriv (by simp)
         have hy : HasDerivAt (fun s => (γ_rev s).2) (X.eval (γ (2 * t₁ - t))).2 t :=
           ((hy0.scomp t hm).neg).congr_deriv (by simp)
-        refine (hx.prodMk hy).congr_deriv ?_
+        refine HasDerivAt.congr_deriv (HasDerivAt.prodMk hx hy) ?_
         rw [hamField_baseCubic_eval, hamField_baseCubic_eval]
         dsimp [γ_rev]; ext <;> ring
       have hrev_t1 : γ_rev t₁ = γ t₁ := by
@@ -4600,7 +4605,7 @@ private lemma nearby_implicit_shear (b₀ c₀ : ℝ) :
     have hstrict := hcdf.hasStrictFDerivAt_fderiv (by norm_num)
     have hfderiv : HasFDerivAt shearXPoly (fderiv ℝ shearXPoly (X₀, 0)) (X₀, 0) := hstrict.hasFDerivAt
     have hinr : HasDerivAt (fun t : ℝ => (X₀, t)) (0, 1) 0 :=
-      (hasDerivAt_const 0 X₀).prodMk (hasDerivAt_id 0)
+      HasDerivAt.prodMk (hasDerivAt_const (0 : ℝ) X₀) (hasDerivAt_id (0 : ℝ))
     have hcomp : HasDerivAt (fun t : ℝ => shearXPoly (X₀, t))
         (fderiv ℝ shearXPoly (X₀, 0) (0, 1)) 0 :=
       hfderiv.comp_hasDerivAt 0 hinr

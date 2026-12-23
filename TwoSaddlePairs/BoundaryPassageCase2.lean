@@ -1,4 +1,8 @@
-import TwoSaddlePairs.BoundaryPassage
+module
+
+public import TwoSaddlePairs.BoundaryPassage
+
+@[expose] public section
 
 /-!
 # Boundary Passage Case 2 (`prop:slope` Case 2, `prop:slope`, `no_three_boundary_cycles`)

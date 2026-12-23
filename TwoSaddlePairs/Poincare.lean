@@ -1,10 +1,14 @@
-import TwoSaddlePairs.Defs
-import TwoSaddlePairs.Flow
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.Analysis.Calculus.LocalExtr.Rolle
+module
+
+public import TwoSaddlePairs.Defs
+public import TwoSaddlePairs.Flow
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.LocalExtr.Rolle
+
+@[expose] public section
 
 /-!
 # Poincaré First-Return Maps, Multiplicity, and Floquet Multipliers
@@ -378,10 +382,10 @@ theorem exists_parametric_firstReturnMap {X₀ : QuadField} {Γ : Set (ℝ × �
     intro t ht
     have hlt_ε₀ : t < ε₀ :=
       ht.2.trans_lt (((min_le_right _ _).trans (min_le_left _ _)).trans_lt (half_lt_self hε₀_pos))
-    have hdist : dist ((X₀, 0), t) ((X₀, 0), (0 : ℝ)) < ε₀ := by
+    have hdist : dist ((X₀, (0 : ℝ)), t) ((X₀, (0 : ℝ)), (0 : ℝ)) < ε₀ := by
       rw [Prod.dist_eq, dist_self]
       exact max_lt hε₀_pos (by simpa [Real.dist_eq, abs_of_nonneg ht.1] using hlt_ε₀)
-    exact hε₀ hdist
+    exact hε₀ (Metric.mem_ball.mpr hdist)
   have hG_T_Icc : ∀ t ∈ Set.Icc (T₀ - ε) (T₀ + ε), G_det ((X₀, 0), t) ≠ 0 := by
     intro t ht
     have hlt_εT : |t - T₀| < εT := by
@@ -389,10 +393,10 @@ theorem exists_parametric_firstReturnMap {X₀ : QuadField} {Γ : Set (ℝ × �
       have hεT_half : ε < εT :=
         ((min_le_right _ _).trans (min_le_right _ _)).trans_lt (half_lt_self hεT_pos)
       exact ⟨by linarith [ht.1], by linarith [ht.2]⟩
-    have hdist : dist ((X₀, 0), t) ((X₀, 0), T₀) < εT := by
+    have hdist : dist ((X₀, (0 : ℝ)), t) ((X₀, (0 : ℝ)), T₀) < εT := by
       rw [Prod.dist_eq, dist_self]
       simpa [Real.dist_eq, max_eq_right (abs_nonneg (t - T₀))] using hlt_εT
-    exact hεT hdist
+    exact hεT (Metric.mem_ball.mpr hdist)
   obtain ⟨δX1, hδX1, δs1, hδs1, htube1⟩ :=
     compact_Icc_tube_ne_zero hε_pos.le
       (fun t ht => hG_det_cont t ⟨by linarith [ht.1], by linarith [ht.2]⟩) hG_0_Icc
@@ -2015,7 +2019,7 @@ lemma periodicOrbit_of_return_segment {X : QuadField} {p₀ n : ℝ × ℝ} {T s
     refine ⟨T / 2, ?_⟩
     have hfl0 : Int.floor ((0 : ℝ) / T) = 0 := by simp
     have hfl1 : Int.floor ((T / 2) / T) = 0 := Int.floor_eq_iff.2
-      ⟨by positivity, by field_simp [hT.ne']; norm_num⟩
+      ⟨by simpa only [Int.cast_zero] using (div_nonneg (half_pos hT).le hT.le), by field_simp [hT.ne']; norm_num⟩
     have h0_eq : γ' 0 = p₀ + s • n := by
       dsimp [γ']; rw [hfl0, Int.cast_zero, zero_mul, sub_zero, h0]
     have hT2_eq : γ' (T / 2) = γ_s (T / 2) := by
@@ -2291,7 +2295,7 @@ theorem isLimitCycle_iff_returnMap_isolated {X : QuadField} {Γ : Set (ℝ × �
         simpa [smul_eq_mul, zero_add, hG00, sub_zero] using ht
       have hneg_l : ∀ᶠ t in 𝓝[>] (0 : ℝ), t⁻¹ * G_q (p₀, -t) * det2 v₀ n < 0 := by
         have hcomp : Tendsto (fun t : ℝ => -t) (𝓝[>] 0) (𝓝[≠] 0) :=
-          tendsto_nhdsWithin_iff.2 ⟨continuousAt_neg.tendsto.mono_left nhdsWithin_le_nhds,
+          tendsto_nhdsWithin_iff.2 ⟨by simpa only [neg_zero] using ((show ContinuousAt (fun t : ℝ => -t) (0 : ℝ) from continuous_neg.continuousAt).tendsto.mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0 : ℝ)))),
             eventually_mem_nhdsWithin.mono fun t (ht : t ∈ Set.Ioi 0) => neg_ne_zero.2 (ne_of_gt ht)⟩
         have h1 := ((hG0_deriv.tendsto_slope_zero).mul_const (det2 v₀ n)).comp hcomp
         have h2 : 0 < det2 v₀ n * det2 v₀ n := mul_self_pos.2 hdet_v₀n
