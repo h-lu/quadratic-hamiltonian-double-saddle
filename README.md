@@ -32,6 +32,7 @@ are not part of this formalization.
 
 - [Source and theorem correspondence](formalization/CORRESPONDENCE.md)
 - [Tagged Lean snapshot](https://github.com/h-lu/quadratic-hamiltonian-double-saddle/tree/lean-thm1.1-v1.0.0)
+- [Palomar Registry · PALOMAR-2026-12-24-000021 (v1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000021&version=1): formally registered verification of Theorem 1.1.
 
 With [Elan](https://github.com/leanprover/elan) installed, run:
 
