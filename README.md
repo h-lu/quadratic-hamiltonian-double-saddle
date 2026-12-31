@@ -65,3 +65,7 @@ The reference environment is Python 3.14.4. For a single group of checks, append
 Haibo Lu (2026), *Pairs of Limit Cycles near Quadratic Hamiltonian Two-Saddle Loops*, Zenodo, [version 3](https://doi.org/10.5281/zenodo.25148458) · [GitHub snapshot v2.0.1](https://github.com/h-lu/quadratic-hamiltonian-double-saddle/tree/v2.0.1).
 
 The [all-versions DOI](https://doi.org/10.5281/zenodo.25138280) points to the latest version.
+
+## License
+
+The original Lean formalization code is licensed under [Apache-2.0](LICENSE). See the [license scope](LICENSE-SCOPE.md) for the explicit grant covering the historical infrastructure modules and the distinction from the paper and third-party dependencies.
